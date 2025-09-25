@@ -1,0 +1,50 @@
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.flex-container{
+    display: flex;
+    flex-direction: row-reverse;
+    background: black;
+    height: 400px;
+    align-items: center;
+    padding-left: 0;
+    width: auto;
+    margin-left: 0;
+    justify-content: center;
+    
+}
+
+
+
+.flex-item1{
+    width: 20%;
+    background-color: brown;
+    height: 200px;
+    border: red 3px solid;
+}
+
+.flex-item2{
+    width: 20%;
+    background-color: rgb(122, 223, 122);
+    height: 200px;
+    border: red 3px solid;
+
+}
+
+.flex-item3{
+    width: 20%;
+    background-color: #8171cc;
+    height: 200px;
+    border: red 3px solid;
+
+}
+
+.flex-item4{
+    width: 20%;
+    background-color: #8171cc;
+    height: 200px;
+    border: red 3px solid;
+
+}
