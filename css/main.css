@@ -1,0 +1,160 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #3498db;
+  padding: 1rem 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+header nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+header nav a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+header nav a:hover {
+  background-color: #2980b9;
+  transform: translateY(-3px);
+}
+header nav a:hover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shine 0.8s ease;
+}
+
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.animation-section {
+  margin: 3rem 0;
+  text-align: center;
+}
+.animation-section h2 {
+  margin-bottom: 2rem;
+  color: #3498db;
+}
+
+.infinite-animation .animated-box {
+  width: 100px;
+  height: 100px;
+  background-color: #e74c3c;
+  margin: 0 auto;
+  border-radius: 10px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.delayed-animation .animated-circle {
+  width: 100px;
+  height: 100px;
+  background-color: #3498db;
+  margin: 0 auto;
+  border-radius: 50%;
+  animation: bounce 1s ease-in-out 3;
+  animation-delay: 4s;
+  animation-fill-mode: both;
+}
+
+.page-content {
+  text-align: center;
+  padding: 2rem;
+}
+.page-content h1 {
+  color: #3498db;
+  margin-bottom: 1rem;
+}
+.page-content p {
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+}
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes colorChange {
+  0% {
+    background-color: #3498db;
+    transform: scale(1);
+  }
+  50% {
+    background-color: #e74c3c;
+    transform: scale(1.2);
+  }
+  100% {
+    background-color: #3498db;
+    transform: scale(1);
+  }
+}
+.page-2 .infinite-animation .animated-box {
+  background-color: #2ecc71;
+  animation: rotate 3s infinite linear;
+}
+.page-2 .delayed-animation .animated-circle {
+  animation: colorChange 2s ease-in-out 4;
+  animation-delay: 5s;
+  animation-fill-mode: both;
+}
+
+/*# sourceMappingURL=main.css.map */

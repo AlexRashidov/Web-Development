@@ -1,0 +1,198 @@
+// Import variables
+@import 'variables';
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin animation-delay($delay) {
+  animation-delay: $delay;
+  animation-fill-mode: both;
+}
+
+// Base styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: $background-color;
+  color: $text-color;
+  line-height: 1.6;
+}
+
+// Header styles
+header {
+  background-color: $primary-color;
+  padding: $header-padding 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+  nav {
+    @include flex-center;
+    gap: 2rem;
+
+    a {
+      color: $white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: $border-radius;
+      transition: all $transition-speed ease;
+      position: relative;
+      overflow: hidden;
+
+      // Hover animation
+      &:hover {
+        background-color: $hover-color;
+        transform: translateY(-3px);
+
+        &::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba($white, 0.3), transparent);
+          animation: shine 0.8s ease;
+        }
+      }
+    }
+  }
+}
+
+// Main content
+main {
+  max-width: $container-max-width;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.animation-section {
+  margin: 3rem 0;
+  text-align: center;
+
+  h2 {
+    margin-bottom: 2rem;
+    color: $primary-color;
+  }
+}
+
+// Infinite animation
+.infinite-animation {
+  .animated-box {
+    width: $box-size;
+    height: $box-size;
+    background-color: $secondary-color;
+    margin: 0 auto;
+    border-radius: $border-radius;
+    animation: pulse 2s infinite ease-in-out;
+  }
+}
+
+// Delayed animation
+.delayed-animation {
+  .animated-circle {
+    width: $box-size;
+    height: $box-size;
+    background-color: $primary-color;
+    margin: 0 auto;
+    border-radius: 50%;
+    animation: bounce 1s ease-in-out 3;
+    @include animation-delay($delay-animation);
+  }
+}
+
+// Page specific styles
+.page-content {
+  text-align: center;
+  padding: 2rem;
+
+  h1 {
+    color: $primary-color;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+  }
+}
+
+// Keyframes
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-$bounce-height);
+  }
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+// Additional animations for page 2
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes colorChange {
+  0% {
+    background-color: $primary-color;
+    transform: scale(1);
+  }
+  50% {
+    background-color: $secondary-color;
+    transform: scale(1.2);
+  }
+  100% {
+    background-color: $primary-color;
+    transform: scale(1);
+  }
+}
+
+// Special styles for page 2
+.page-2 {
+  .infinite-animation .animated-box {
+    background-color: $accent-color;
+    animation: rotate 3s infinite linear;
+  }
+
+  .delayed-animation .animated-circle {
+    animation: colorChange 2s ease-in-out 4;
+    @include animation-delay(5s);
+  }
+}

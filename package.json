@@ -1,0 +1,12 @@
+{
+  "name": "lab3",
+  "version": "1.0.0",
+  "description": "Lab 3 with SCSS",
+  "scripts": {
+    "sass": "sass scss/style.scss css/main.css --watch",
+    "sass-build": "sass scss/style.scss css/main.css"
+  },
+  "devDependencies": {
+    "sass": "^1.66.1"
+  }
+}

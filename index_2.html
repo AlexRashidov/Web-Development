@@ -1,20 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Second page</title>
+    <title>Страница 2 - Анимации</title>
+    <link rel="stylesheet" href="css/main.css">
 </head>
-<body>
-    <h1>Lorem ipsum dolor sit amet consectetur.</h1>
-    <hr>
-    <h6>Lorem ipsum dolor sit.</h6>
-    <hr>
-    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dicta, accusantium?</p>
-    <a href="index_1.html">Ссылка на первую страницу</a>
-    <br>
-    <a href="index_3.html">Ссылка на третью страницу</a>
-    <br>
-    <img src="img/dog.jfif" alt="" width="250px" height="350px">
+<body class="page-2">
+<header>
+    <nav>
+        <a href="index_1.html">Страница 1</a>
+        <a href="index_2.html">Страница 2</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-content">
+        <h1>Добро пожаловать на Страницу 2</h1>
+        <p>Эта страница также демонстрирует различные CSS анимации с SCSS.</p>
+    </section>
+
+    <section class="animation-section infinite-animation">
+        <h2>Бесконечное вращение</h2>
+        <div class="animated-box"></div>
+        <p>Бесконечное вращение элемента</p>
+    </section>
+
+    <section class="animation-section delayed-animation">
+        <h2>Цветовая анимация с задержкой</h2>
+        <div class="animated-circle"></div>
+        <p>Анимация смены цвета начнется через 5 секунд</p>
+    </section>
+</main>
 </body>
 </html>
