@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM задание 2</title>
+</head>
+<body>
+<a href="https://example1.com">Ссылка 1</a>
+<a href="https://example2.com">Ссылка 2</a>
+<a href="https://example3.com">Ссылка 3</a>
+
+<script>
+    const links = document.querySelectorAll('a');
+    links.forEach(link => {
+        link.setAttribute('target', '_blank');
+    });
+</script>
+</body>
+</html>

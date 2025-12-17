@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM задание 1</title>
+</head>
+<body>
+<div id="myId">Старый текст</div>
+<div class="myClass">Старый текст 2</div>
+
+<script>
+    // Получаем элементы
+    const byId = document.getElementById('myId');
+    const byClass = document.getElementsByClassName('myClass')[0];
+
+    // Меняем содержимое
+    byId.textContent = 'учим Js';
+    byClass.textContent = 'учим Js';
+</script>
+</body>
+</html>

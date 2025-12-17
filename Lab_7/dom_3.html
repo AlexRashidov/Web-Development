@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM задание 3</title>
+</head>
+<body>
+<div>Блок 1 с текстом</div>
+<div>Блок 2 с текстом</div>
+<div>Блок 3 с текстом</div>
+
+<script>
+    const divs = document.querySelectorAll('div');
+    const colors = ['lightblue', 'lightgreen', 'lightcoral'];
+
+    divs.forEach((div, index) => {
+        div.style.backgroundColor = colors[index];
+        div.style.padding = '10px';
+        div.style.margin = '5px';
+    });
+</script>
+</body>
+</html>
