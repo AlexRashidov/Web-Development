@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch API Запросы</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .post-card {
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 class="text-center mb-4">Данные с открытых API</h1>
+
+    <!-- Раздел 1: Случайные пользователи -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2>📱 Случайные пользователи</h2>
+            <button id="getUsersBtn" class="btn btn-primary mb-3">Получить 5 пользователей</button>
+            <div id="usersContainer" class="row"></div>
+        </div>
+    </div>
+
+    <!-- Раздел 2: Посты с JSONPlaceholder -->
+    <div class="row">
+        <div class="col-12">
+            <h2>📝 Последние посты</h2>
+            <button id="getPostsBtn" class="btn btn-success mb-3">Получить посты</button>
+            <div id="postsContainer"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Получение случайных пользователей
+    document.getElementById('getUsersBtn').addEventListener('click', () => {
+        fetch('https://randomuser.me/api/?results=5')
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('usersContainer');
+                container.innerHTML = '';
+
+                data.results.forEach(user => {
+                    const userCard = `
+                            <div class="col-md-4 col-lg-3 mb-3">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <img src="${user.picture.medium}"
+                                             class="user-avatar mb-3"
+                                             alt="${user.name.first}">
+                                        <h5 class="card-title">${user.name.first} ${user.name.last}</h5>
+                                        <p class="card-text">
+                                            <small>${user.email}</small><br>
+                                            <small>${user.location.city}, ${user.location.country}</small>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    container.innerHTML += userCard;
+                });
+            })
+            .catch(error => {
+                console.error('Ошибка при получении пользователей:', error);
+                document.getElementById('usersContainer').innerHTML =
+                    '<div class="alert alert-danger">Ошибка загрузки данных</div>';
+            });
+    });
+
+    // 2. Получение постов
+    document.getElementById('getPostsBtn').addEventListener('click', () => {
+        fetch('https://jsonplaceholder.typicode.com/posts?_limit=4')
+            .then(response => response.json())
+            .then(posts => {
+                const container = document.getElementById('postsContainer');
+                container.innerHTML = '';
+
+                posts.forEach(post => {
+                    const postCard = `
+                            <div class="card post-card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">${post.title}</h5>
+                                    <p class="card-text">${post.body.substring(0, 100)}...</p>
+                                    <small class="text-muted">ID: ${post.id}, User ID: ${post.userId}</small>
+                                </div>
+                            </div>
+                        `;
+                    container.innerHTML += postCard;
+                });
+            })
+            .catch(error => {
+                console.error('Ошибка при получении постов:', error);
+                document.getElementById('postsContainer').innerHTML =
+                    '<div class="alert alert-danger">Ошибка загрузки постов</div>';
+            });
+    });
+</script>
+</body>
+</html>
