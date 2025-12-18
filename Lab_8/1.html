@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задание 1</title>
+    <style>
+        .box {
+            width: 200px;
+            height: 100px;
+            margin: 10px;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+        #box1 {
+            background-color: lightblue;
+        }
+        #box2 {
+            background-color: lightcoral;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div id="box1" class="box">Первый блок</div>
+<div id="box2" class="box">Второй блок</div>
+<button id="toggleBtn">Скрыть первый и изменить цвет второго</button>
+
+<script>
+    const box1 = document.getElementById('box1');
+    const box2 = document.getElementById('box2');
+    const btn = document.getElementById('toggleBtn');
+
+    btn.addEventListener('click', () => {
+        box1.classList.toggle('hidden');
+        box2.style.backgroundColor = box2.style.backgroundColor === 'lightgreen' ? 'lightcoral' : 'lightgreen';
+    });
+</script>
+</body>
+</html>
